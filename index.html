@@ -1,0 +1,3386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>UNIQ PIZZA HUB — Good Pizza • Great Times | Digital Menu</title>
+  <meta name="description" content="UNIQ PIZZA HUB — 100% Pure Veg Artisanal Pizzeria in Tohana, Haryana. Dine-In & Home Delivery. Order directly on WhatsApp." />
+  <meta name="theme-color" content="#FAFAFA" />
+  <link rel="icon" href="logo.jpg" type="image/jpeg" />
+
+  <!-- Editorial Typography: Outfit (Brand) + DM Serif Display (Hero) + Playfair Display + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script defer src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      /* Strict Logo-Only Palette (Light Theme Only) */
+      --canvas: #FAFAFA;
+      --surface: #FFFFFF;
+      --cream: #F7F2E8;
+      --ink: #141414;
+      --ink-secondary: #52525B;
+      --ink-muted: #71717A;
+      --hairline: rgba(24, 24, 27, 0.08);
+      --hairline-strong: rgba(24, 24, 27, 0.14);
+      --red: #C81E25;
+      --red-dark: #A5161C;
+      --red-soft: rgba(200, 30, 37, 0.08);
+      --green: #2E6F2D;
+      --green-soft: rgba(46, 111, 45, 0.10);
+      --gold: #D98A2B;
+      --gold-border: rgba(217, 138, 43, 0.40);
+
+      /* Ambient Shadows */
+      --shadow-ambient: 0 2px 6px rgba(20, 20, 20, 0.025), 0 12px 32px -4px rgba(20, 20, 20, 0.055);
+      --shadow-tile: 0 2px 8px rgba(20, 20, 20, 0.03), 0 10px 26px -6px rgba(20, 20, 20, 0.06);
+      --shadow-hover: 0 4px 12px rgba(20, 20, 20, 0.045), 0 20px 44px -8px rgba(20, 20, 20, 0.10);
+      --shadow-dock: 0 6px 16px rgba(20, 20, 20, 0.06), 0 22px 48px -8px rgba(20, 20, 20, 0.15);
+
+      /* Typography & Physics */
+      --font-brand: 'Outfit', sans-serif;
+      --font-hero: 'DM Serif Display', Georgia, serif;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+
+      --nav-height: 76px;
+      --catbar-height: 60px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+      background: var(--canvas);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--canvas);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body.has-cart {
+      padding-bottom: 84px;
+    }
+
+    /* Architectural Dot-Grid + Subtle Paper Noise Layer */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(20, 20, 20, 0.085) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.45;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ========================
+       1. FROSTED GLASS FLOATING NAVBAR
+       ======================== */
+    .glass-nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding: 10px 16px 0;
+      pointer-events: none;
+    }
+
+    .glass-nav {
+      max-width: 1140px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      box-shadow: var(--shadow-ambient);
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      pointer-events: auto;
+      transition: box-shadow 0.35s var(--spring), background-color 0.35s ease;
+    }
+
+    .glass-nav.scrolled {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .logo-frame {
+      width: 46px;
+      height: 46px;
+      padding: 2px;
+      border-radius: 5px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: var(--shadow-tile);
+      transition: transform 0.35s var(--spring);
+    }
+
+    .brand-link:hover .logo-frame {
+      transform: scale(1.04);
+    }
+
+    .logo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .logo-svg-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      background: var(--cream);
+    }
+
+    .logo-frame.is-fallback img { display: none; }
+    .logo-frame.is-fallback .logo-svg-fallback { display: flex; }
+
+    .brand-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .brand-name {
+      font-family: var(--font-brand);
+      font-weight: 700;
+      font-size: 1.08rem;
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .live-status-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--green);
+      white-space: nowrap;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(46, 111, 45, 0.5);
+      animation: livePulse 2s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes livePulse {
+      0% { box-shadow: 0 0 0 0 rgba(46, 111, 45, 0.5); }
+      70% { box-shadow: 0 0 0 7px rgba(46, 111, 45, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 111, 45, 0); }
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-end;
+      max-width: 560px;
+    }
+
+    /* ⌘K Search Input with Focus Ring Expansion */
+    .search-shell {
+      position: relative;
+      flex: 1;
+      max-width: 310px;
+      transition: max-width 0.38s var(--spring);
+    }
+
+    .search-shell:focus-within {
+      max-width: 370px;
+    }
+
+    .search-shell .search-ico {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--ink-muted);
+      pointer-events: none;
+      transition: color 0.25s ease;
+    }
+
+    .search-shell:focus-within .search-ico {
+      color: var(--red);
+    }
+
+    .search-field {
+      width: 100%;
+      height: 40px;
+      padding: 0 58px 0 36px;
+      border-radius: 4px;
+      border: 1px solid rgba(200, 30, 37, 0.34);
+      background: rgba(250, 250, 250, 0.92);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      transition: all 0.3s var(--spring);
+    }
+
+    .search-field:hover {
+      border-color: rgba(200, 30, 37, 0.54);
+    }
+
+    .search-field::placeholder {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .search-field:focus {
+      background: var(--surface);
+      border-color: var(--red);
+      box-shadow: 0 0 0 4px var(--red-soft);
+    }
+
+    .kbd-hint {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 2px 6px;
+      border-radius: 3px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .search-shell:focus-within .kbd-hint,
+    .search-shell.has-value .kbd-hint {
+      opacity: 0;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%) scale(0.85);
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      border: none;
+      background: rgba(20, 20, 20, 0.08);
+      color: var(--ink);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s var(--spring);
+    }
+
+    .search-shell.has-value .search-clear-btn {
+      display: flex;
+      transform: translateY(-50%) scale(1);
+    }
+
+    .search-clear-btn:hover {
+      background: rgba(20, 20, 20, 0.14);
+    }
+
+    .veg-guarantee {
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 5px;
+      border: 1px solid rgba(46, 111, 45, 0.24);
+      background: linear-gradient(135deg, #EEF7EE 0%, #E3F2E4 100%);
+      color: #245B23;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.055em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 10px rgba(46, 111, 45, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      transition: transform 0.25s var(--spring), box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .veg-guarantee:hover {
+      background: linear-gradient(135deg, #E8F5E8 0%, #DAEDDC 100%);
+      box-shadow: 0 4px 14px rgba(46, 111, 45, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      transform: translateY(-1px);
+    }
+
+    /* ========================
+       2. EDITORIAL HERO & MARQUEE
+       ======================== */
+    .hero-wrap {
+      padding: 0;
+    }
+
+    .hero-card {
+      width: 100%;
+      background: var(--surface);
+      border-bottom: 1px solid var(--hairline);
+      box-shadow: var(--shadow-ambient);
+      overflow: hidden;
+    }
+
+    .hero-main {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .btn-magnetic {
+      height: 42px;
+      padding: 0 20px;
+      border-radius: 4px;
+      border: none;
+      background: var(--red);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(200, 30, 37, 0.18), 0 10px 24px -4px rgba(200, 30, 37, 0.24);
+      transition: transform 0.28s var(--spring), background-color 0.2s ease, box-shadow 0.28s var(--spring);
+    }
+
+    .btn-magnetic:hover {
+      background: var(--red-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(200, 30, 37, 0.24), 0 14px 30px -4px rgba(200, 30, 37, 0.30);
+    }
+
+    .btn-magnetic:active {
+      transform: scale(0.97);
+    }
+
+    /* Square Info Tiles with Equal Proportions & Smooth Ambient Shadow */
+    .hero-info-panel {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .info-tile {
+      min-height: 132px;
+      padding: 15px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      box-shadow: var(--shadow-tile);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.34s var(--spring),
+                  background-color 0.3s ease,
+                  border-color 0.3s ease,
+                  box-shadow 0.34s var(--spring);
+    }
+
+    .info-tile:hover {
+      background: var(--cream);
+      border-color: var(--gold-border);
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .info-tile-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--ink-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .info-tile-head svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .info-tile-val {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .info-tile-sub {
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Continuous Marquee Ticker */
+    .marquee-strip {
+      border-top: 1px solid var(--hairline);
+      background: var(--canvas);
+      padding: 10px 0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .marquee-strip::before,
+    .marquee-strip::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 48px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .marquee-strip::before {
+      left: 0;
+      background: linear-gradient(to right, var(--canvas), transparent);
+    }
+
+    .marquee-strip::after {
+      right: 0;
+      background: linear-gradient(to left, var(--canvas), transparent);
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 32s linear infinite;
+    }
+
+    .marquee-strip:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      padding-right: 24px;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+    }
+
+    .marquee-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+    }
+
+    /* ========================
+       3. SLIDING-PILL CATEGORY NAVIGATION
+       ======================== */
+    .cat-sticky-wrap {
+      position: sticky;
+      top: var(--nav-height);
+      z-index: 35;
+      padding: 10px 0;
+      background: rgba(250, 250, 250, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .cat-scroll-viewport {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+
+    .cat-scroll-viewport::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-track {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      box-shadow: var(--shadow-tile);
+    }
+
+    .cat-slider-pill {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      width: 80px;
+      border-radius: 4px;
+      background: var(--red);
+      box-shadow: 0 3px 10px rgba(200, 30, 37, 0.24);
+      transition: transform 0.42s var(--spring), width 0.42s var(--spring);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .cat-tab {
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+      padding: 8px 14px;
+      border-radius: 4px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.25s ease;
+    }
+
+    .cat-tab:hover {
+      color: var(--ink);
+    }
+
+    .cat-tab.active {
+      color: #FFFFFF;
+    }
+
+    /* ========================
+       4. MENU SECTIONS & SPOTLIGHT CARDS
+       ======================== */
+    .menu-main {
+      padding-top: 28px;
+    }
+
+    .filter-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      border-radius: 4px;
+      background: var(--cream);
+      border: 1px solid var(--gold-border);
+      box-shadow: var(--shadow-tile);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .filter-banner.visible {
+      display: flex;
+    }
+
+    .filter-reset-btn {
+      padding: 6px 12px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      color: var(--red);
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--spring);
+    }
+
+    .filter-reset-btn:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-section {
+      margin-bottom: 48px;
+      scroll-margin-top: calc(var(--nav-height) + var(--catbar-height) + 18px);
+    }
+
+    .menu-section:last-child {
+      margin-bottom: 12px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+      position: relative;
+    }
+
+    .sec-head::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 44px;
+      height: 2px;
+      background: var(--red);
+    }
+
+    .sec-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.38rem, 2.3vw, 1.82rem);
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .sec-sub {
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      margin-top: 3px;
+    }
+
+    .sec-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      box-shadow: 0 2px 6px rgba(20, 20, 20, 0.03);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    /* Interactive Spotlight Card + Staggered Reveal */
+    .dish-card {
+      --mx: 50%;
+      --my: 50%;
+      position: relative;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      padding: 17px 19px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 13px;
+      box-shadow: var(--shadow-tile);
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.52s var(--spring),
+                  transform 0.42s var(--spring),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s var(--spring),
+                  background-color 0.3s ease;
+    }
+
+    .dish-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cursor-Tracking Spotlight Glow */
+    .dish-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(
+        260px circle at var(--mx) var(--my),
+        rgba(247, 242, 232, 0.92),
+        rgba(200, 30, 37, 0.04) 45%,
+        transparent 75%
+      );
+      z-index: 0;
+    }
+
+    .dish-card:hover::before {
+      opacity: 1;
+    }
+
+    .dish-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(217, 138, 43, 0.40);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .dish-card.in-cart {
+      border-color: rgba(200, 30, 37, 0.34);
+    }
+
+    .dish-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .veg-fssai {
+      width: 15px;
+      height: 15px;
+      margin-top: 3px;
+      border: 1.6px solid var(--green);
+      border-radius: 3px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .veg-fssai::after {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .dish-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .uph-ribbon {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: var(--cream);
+      border: 1px solid var(--gold-border);
+      color: #9A5B13;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dish-desc {
+      font-size: 0.81rem;
+      line-height: 1.45;
+      color: var(--ink-secondary);
+      padding-left: 24px;
+      margin-top: 4px;
+    }
+
+    /* Animated Segmented Size Switcher */
+    .size-seg {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      padding: 3px;
+      margin-top: 8px;
+      margin-left: 24px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+    }
+
+    .size-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 0;
+      border-radius: 3px;
+      background: var(--ink);
+      box-shadow: 0 2px 8px rgba(20, 20, 20, 0.16);
+      transition: transform 0.34s var(--spring), width 0.34s var(--spring);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .size-opt {
+      position: relative;
+      z-index: 2;
+      padding: 4px 11px;
+      border: none;
+      background: transparent;
+      color: var(--ink-secondary);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.22s ease;
+    }
+
+    .size-opt:hover {
+      color: var(--ink);
+    }
+
+    .size-opt.active {
+      color: #FFFFFF;
+    }
+
+    .size-single-tag {
+      display: inline-block;
+      margin-top: 7px;
+      margin-left: 24px;
+      padding: 3px 9px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink-secondary);
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    /* Card Bottom: Price Pop & Morphing Stepper */
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 11px;
+      border-top: 1px dashed var(--hairline);
+    }
+
+    .price-wrap {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .dish-price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--red);
+      letter-spacing: -0.015em;
+      display: inline-block;
+      transition: transform 0.25s var(--spring), opacity 0.2s ease;
+    }
+
+    .dish-price.digit-pop {
+      animation: digitPop 0.32s var(--spring);
+    }
+
+    @keyframes digitPop {
+      0% { opacity: 0.45; transform: translateY(4px) scale(0.94); }
+      60% { opacity: 1; transform: translateY(-1px) scale(1.06); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .dish-size-hint {
+      font-size: 0.73rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    /* Morphing CTA Slot */
+    .cta-morph {
+      display: flex;
+      justify-content: flex-end;
+      min-width: 96px;
+    }
+
+    .add-pill-btn {
+      height: 36px;
+      width: 84px;
+      border-radius: 4px;
+      border: 1.5px solid var(--red);
+      background: var(--surface);
+      color: var(--red);
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 2px 6px rgba(200, 30, 37, 0.08);
+      transition: all 0.28s var(--spring);
+    }
+
+    .add-pill-btn:hover {
+      background: var(--red);
+      color: #FFFFFF;
+      transform: translateY(-1px);
+      box-shadow: 0 5px 14px rgba(200, 30, 37, 0.22);
+    }
+
+    .add-pill-btn:active {
+      transform: scale(0.94);
+    }
+
+    .qty-stepper {
+      height: 36px;
+      width: 102px;
+      border-radius: 4px;
+      background: var(--red);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 5px 14px rgba(200, 30, 37, 0.24);
+      overflow: hidden;
+      animation: morphExpand 0.32s var(--spring);
+    }
+
+    @keyframes morphExpand {
+      0% { width: 84px; transform: scale(0.94); }
+      65% { transform: scale(1.03); }
+      100% { width: 102px; transform: scale(1); }
+    }
+
+    .qty-btn {
+      width: 32px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #FFFFFF;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, transform 0.2s var(--spring);
+    }
+
+    .qty-btn:hover {
+      background: rgba(0, 0, 0, 0.14);
+    }
+
+    .qty-btn:active {
+      transform: scale(0.84);
+    }
+
+    .qty-val {
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    /* Empty State */
+    .empty-box {
+      display: none;
+      text-align: center;
+      padding: 64px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-radius: 6px;
+      box-shadow: var(--shadow-ambient);
+    }
+
+    .empty-box.visible {
+      display: block;
+    }
+
+    .empty-box h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .empty-box p {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+    }
+
+    /* ========================
+       5. FLOATING GLASS CART DOCK
+       ======================== */
+    .cart-dock-wrap {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 16px;
+      z-index: 45;
+      padding: 0 16px;
+      pointer-events: none;
+      transform: translateY(135%);
+      opacity: 0;
+      transition: transform 0.45s var(--spring), opacity 0.3s ease;
+    }
+
+    .cart-dock-wrap.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .cart-dock {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      border-radius: 16px;
+      padding: 10px 10px 10px 14px;
+      box-shadow: 0 14px 40px -6px rgba(20, 20, 24, 0.18),
+                  0 4px 12px rgba(20, 20, 24, 0.06),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.95),
+                  inset 0 0 0 1px rgba(20, 20, 24, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      pointer-events: auto;
+    }
+
+    .dock-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .dock-badge {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 10px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(46, 111, 45, 0.14), rgba(46, 111, 45, 0.07));
+      border: 1px solid rgba(46, 111, 45, 0.22);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      color: var(--green);
+      font-size: 0.92rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .dock-badge.bump {
+      animation: badgeBump 0.35s var(--spring);
+    }
+
+    @keyframes badgeBump {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.16); }
+      100% { transform: scale(1); }
+    }
+
+    .dock-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+      min-width: 0;
+    }
+
+    .dock-label {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.045em;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-total {
+      font-size: 1.12rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .dock-cta {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 11px;
+      border: none;
+      background: linear-gradient(180deg, #D9252C 0%, #B7181E 100%);
+      color: #FFFFFF;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(200, 30, 37, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.26s var(--spring), filter 0.2s ease, box-shadow 0.26s var(--spring);
+    }
+
+    .dock-cta:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(200, 30, 37, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .dock-cta:active {
+      transform: scale(0.97);
+    }
+
+    /* ========================
+       6. SLIDE-UP DRAWER & MULTI-STAGE CONFIRMATION
+       ======================== */
+    .drawer-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 15, 18, 0.36);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .drawer-scrim.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .checkout-drawer {
+      position: fixed;
+      left: 50%;
+      bottom: 0;
+      z-index: 65;
+      width: 100%;
+      max-width: 640px;
+      max-height: 92dvh;
+      background: rgba(248, 248, 250, 0.84);
+      backdrop-filter: blur(36px) saturate(190%);
+      -webkit-backdrop-filter: blur(36px) saturate(190%);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-bottom: none;
+      box-shadow: 0 -24px 64px rgba(15, 15, 20, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translate(-50%, 105%);
+      transition: transform 0.46s var(--spring);
+    }
+
+    .checkout-drawer.open {
+      transform: translate(-50%, 0);
+    }
+
+    .drawer-pill-bar {
+      width: 38px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(20, 20, 24, 0.16);
+      margin: 10px auto 4px;
+      flex-shrink: 0;
+    }
+
+    .drawer-head {
+      padding: 10px 22px 14px;
+      border-bottom: 1px solid rgba(20, 20, 24, 0.07);
+      background: rgba(255, 255, 255, 0.44);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .drawer-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    .drawer-head-btns {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .drawer-clear {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(20, 20, 24, 0.07);
+      background: rgba(20, 20, 24, 0.04);
+      color: var(--ink-secondary);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-clear:hover {
+      color: var(--red);
+      background: rgba(200, 30, 37, 0.08);
+      border-color: rgba(200, 30, 37, 0.24);
+    }
+
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 99px;
+      border: 1px solid rgba(20, 20, 24, 0.07);
+      background: rgba(20, 20, 24, 0.05);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.2s var(--spring);
+    }
+
+    .drawer-close:hover {
+      background: rgba(20, 20, 24, 0.10);
+      transform: scale(1.06);
+    }
+
+    .drawer-scroll {
+      padding: 18px 22px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.72);
+      box-shadow: 0 2px 10px rgba(20, 20, 24, 0.035),
+                  0 0 0 1px rgba(20, 20, 24, 0.05),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .line-info { min-width: 0; }
+
+    .line-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .line-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .line-rate {
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      padding-left: 23px;
+      margin-top: 2px;
+    }
+
+    .line-stepper {
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      background: rgba(200, 30, 37, 0.06);
+      border: 1px solid rgba(200, 30, 37, 0.24);
+      border-radius: 9px;
+      overflow: hidden;
+    }
+
+    .line-stepper button {
+      width: 28px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: var(--red);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .line-stepper button:hover {
+      background: var(--red-soft);
+    }
+
+    .line-stepper span {
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .line-total {
+      min-width: 56px;
+      text-align: right;
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .summary-card {
+      padding: 15px 17px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.64);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 2px 12px rgba(20, 20, 24, 0.03),
+                  0 0 0 1px rgba(20, 20, 24, 0.05),
+                  inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .sum-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--ink-secondary);
+    }
+
+    .sum-free {
+      color: var(--green);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .sum-div {
+      height: 1px;
+      background: rgba(20, 20, 24, 0.07);
+      margin: 2px 0;
+    }
+
+    .sum-grand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .sum-grand-val {
+      color: var(--red);
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .checkout-form {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fld-label {
+      display: block;
+      font-size: 0.69rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--ink-secondary);
+      margin-bottom: 7px;
+    }
+
+    .order-mode-seg {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(20, 20, 24, 0.06);
+      border: 1px solid rgba(20, 20, 24, 0.06);
+      box-shadow: inset 0 1px 2px rgba(20, 20, 24, 0.05);
+    }
+
+    .order-mode-btn {
+      padding: 10px 8px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.26s var(--spring);
+    }
+
+    .order-mode-btn:hover {
+      color: var(--ink);
+    }
+
+    .order-mode-btn.active {
+      background: #FFFFFF;
+      color: var(--red);
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(20, 20, 24, 0.09), 0 1px 2px rgba(20, 20, 24, 0.06);
+    }
+
+    .fld-group.hidden {
+      display: none;
+    }
+
+    .fld-input {
+      width: 100%;
+      height: 46px;
+      padding: 0 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(20, 20, 24, 0.09);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.89rem;
+      font-weight: 500;
+      color: var(--ink);
+      outline: none;
+      box-shadow: 0 2px 8px rgba(20, 20, 24, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      transition: border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.28s var(--spring);
+    }
+
+    .fld-input::placeholder {
+      color: var(--ink-muted);
+      font-weight: 400;
+    }
+
+    .fld-input:hover {
+      background: rgba(255, 255, 255, 0.92);
+      border-color: rgba(20, 20, 24, 0.16);
+    }
+
+    .fld-input:focus {
+      background: #FFFFFF;
+      border-color: rgba(20, 20, 24, 0.30);
+      box-shadow: 0 6px 18px rgba(20, 20, 24, 0.06), 0 0 0 3.5px rgba(20, 20, 24, 0.06), inset 0 1px 0 #FFFFFF;
+    }
+
+    .fld-input.err {
+      border-color: rgba(200, 30, 37, 0.48);
+      background: rgba(255, 246, 246, 0.90);
+      box-shadow: 0 0 0 3px rgba(200, 30, 37, 0.08);
+    }
+
+    .err-banner {
+      display: none;
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--red);
+    }
+
+    .err-banner.visible { display: block; }
+
+    .drawer-foot {
+      padding: 14px 22px 20px;
+      border-top: 1px solid rgba(20, 20, 24, 0.07);
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      flex-shrink: 0;
+    }
+
+    /* Shimmer Sweep WhatsApp CTA */
+    .wa-submit-btn {
+      position: relative;
+      overflow: hidden;
+      width: 100%;
+      height: 52px;
+      border-radius: 13px;
+      border: none;
+      background: linear-gradient(180deg, #D9252C 0%, #B7181E 100%);
+      color: #FFFFFF;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 10px 26px rgba(200, 30, 37, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.30);
+      transition: transform 0.25s var(--spring), filter 0.2s ease, box-shadow 0.25s var(--spring);
+    }
+
+    .wa-submit-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 65%;
+      height: 100%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        transparent 100%
+      );
+      transition: left 0.65s ease;
+    }
+
+    .wa-submit-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 30px rgba(200, 30, 37, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+    }
+
+    .wa-submit-btn:hover::after {
+      left: 140%;
+    }
+
+    .wa-submit-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Full-Drawer Multi-Stage Confirmation State */
+    .drawer-confirm-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px 24px;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.96);
+      transition: opacity 0.35s var(--spring), transform 0.35s var(--spring);
+    }
+
+    .drawer-confirm-stage.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+    }
+
+    .confirm-anim-box {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .confirm-svg {
+      width: 96px;
+      height: 96px;
+      transform: rotate(-90deg);
+    }
+
+    .confirm-circle-track {
+      fill: var(--green-soft);
+      stroke: rgba(46, 111, 45, 0.18);
+      stroke-width: 3;
+    }
+
+    .confirm-circle-draw {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-dasharray: 252;
+      stroke-dashoffset: 252;
+    }
+
+    .confirm-check-draw {
+      fill: none;
+      stroke: var(--green);
+      stroke-width: 4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 54;
+      stroke-dashoffset: 54;
+    }
+
+    .drawer-confirm-stage.visible .confirm-circle-draw {
+      animation: strokeDraw 0.65s var(--spring) forwards;
+    }
+
+    .drawer-confirm-stage.visible .confirm-check-draw {
+      animation: strokeDraw 0.4s var(--spring) 0.35s forwards;
+    }
+
+    @keyframes strokeDraw {
+      to { stroke-dashoffset: 0; }
+    }
+
+    /* Confetti / Sparkle Micro-Particles */
+    .sparkle-burst {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      opacity: 0;
+    }
+
+    .drawer-confirm-stage.visible .spark {
+      animation: sparkFly 0.85s var(--spring) 0.35s forwards;
+    }
+
+    @keyframes sparkFly {
+      0% { opacity: 1; transform: translate(-50%, -50%) scale(0.4); }
+      70% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.1); }
+    }
+
+    .confirm-heading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .confirm-status {
+      font-size: 0.9rem;
+      color: var(--ink-secondary);
+      margin-bottom: 18px;
+      max-width: 340px;
+    }
+
+    .confirm-progress-track {
+      width: 240px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(20, 20, 20, 0.08);
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .confirm-progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--green);
+    }
+
+    .drawer-confirm-stage.visible .confirm-progress-fill {
+      animation: progressSweep 1.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
+    @keyframes progressSweep {
+      from { width: 0%; }
+      to { width: 100%; }
+    }
+
+    .confirm-fallback-actions {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 280px;
+    }
+
+    .confirm-fallback-actions.visible {
+      display: flex;
+    }
+
+    .confirm-open-wa {
+      height: 44px;
+      border-radius: 4px;
+      background: var(--green);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .confirm-close-stage {
+      height: 40px;
+      border-radius: 4px;
+      border: 1px solid var(--hairline);
+      background: var(--canvas);
+      color: var(--ink);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 20px;
+      background: transparent;
+      border-top: 1px solid var(--hairline);
+      padding: 24px 0 28px;
+      text-align: center;
+    }
+
+    .footer-logo-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+      transition: transform 0.3s var(--spring), opacity 0.25s ease;
+    }
+
+    .footer-logo-link:hover {
+      transform: translateY(-2px);
+    }
+
+    .footer-logo-link img {
+      height: 82px;
+      width: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+
+    .footer-logo-link.is-fallback img { display: none; }
+    .footer-logo-link.is-fallback .logo-svg-fallback { display: flex; }
+
+    .footer-nav-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .footer-social-row {
+      margin-top: 12px;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+    }
+
+    .footer-pipe {
+      width: 2px;
+      height: 14px;
+      background: var(--red);
+      flex-shrink: 0;
+    }
+
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--ink);
+      transition: color 0.2s ease, transform 0.2s var(--spring);
+    }
+
+    .footer-social-link:hover {
+      color: var(--red);
+      transform: translateY(-1px);
+    }
+
+    .footer-social-link svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* ========================
+       RESPONSIVE BREAKPOINTS
+       ======================== */
+    @media (max-width: 860px) {
+      .hero-main {
+        padding: 24px 16px 20px;
+        gap: 20px;
+      }
+
+      .hero-info-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .glass-nav {
+        flex-wrap: wrap;
+        gap: 10px 12px;
+      }
+
+      .brand-link {
+        flex: 1 1 0%;
+        flex-shrink: 1;
+        min-width: 0;
+        gap: 9px;
+      }
+
+      .nav-actions {
+        display: contents;
+      }
+
+      .veg-guarantee {
+        order: 2;
+        flex-shrink: 0;
+      }
+
+      .search-shell {
+        order: 3;
+        flex: 1 1 100%;
+        max-width: none;
+      }
+
+      .search-shell:focus-within {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .drawer-head, .drawer-scroll, .drawer-foot {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 14px; }
+      .glass-nav-wrap { padding: 8px 10px 0; }
+      .glass-nav { padding: 9px 12px; border-radius: 6px; }
+      .brand-name { font-size: 0.9rem; letter-spacing: 0.015em; }
+      .logo-frame { width: 40px; height: 40px; border-radius: 4px; }
+      .veg-guarantee { height: 34px; padding: 0 10px; font-size: 0.65rem; gap: 6px; letter-spacing: 0.04em; }
+      .hero-main { padding: 14px 14px 16px; gap: 14px; }
+      .hero-info-panel { gap: 10px; }
+      .info-tile { min-height: 118px; padding: 12px; }
+      .site-footer { padding: 20px 0 24px; }
+      .footer-logo-link img { height: 70px; }
+      .footer-nav-row { font-size: 0.7rem; gap: 8px 10px; }
+      .footer-pipe { height: 11px; }
+      .cart-dock-wrap { bottom: 12px; padding: 0 12px; }
+      .cart-dock { padding: 8px 8px 8px 12px; border-radius: 14px; gap: 10px; }
+      .dock-badge { min-width: 34px; height: 34px; font-size: 0.86rem; border-radius: 9px; }
+      .dock-label { font-size: 0.62rem; }
+      .dock-total { font-size: 1.02rem; }
+      .dock-cta { height: 40px; padding: 0 14px; font-size: 0.8rem; border-radius: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================
+       1. FROSTED GLASS FLOATING NAVBAR
+       ======================== -->
+  <div class="glass-nav-wrap" id="glassNavWrap">
+    <header class="glass-nav" id="glassNav">
+      <a href="#top" class="brand-link" aria-label="UNIQ PIZZA HUB Home">
+          <div class="logo-frame" id="logoFrame">
+            <img src="logo.jpg" alt="UNIQ PIZZA HUB Logo" data-fallback="data:image/jpeg;base64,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" onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src=this.dataset.fallback;}else{document.getElementById('logoFrame').classList.add('is-fallback');}" />
+            <div class="logo-svg-fallback" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+                <circle cx="16" cy="16" r="14" stroke="#C81E25" stroke-width="2.2"/>
+                <path d="M16 6L25.5 23.5H6.5L16 6Z" fill="#F7F2E8" stroke="#C81E25" stroke-width="1.8" stroke-linejoin="round"/>
+                <circle cx="16" cy="15.5" r="1.6" fill="#2E6F2D"/>
+                <circle cx="13.5" cy="19.5" r="1.5" fill="#C81E25"/>
+                <circle cx="18.8" cy="19.8" r="1.5" fill="#D98A2B"/>
+              </svg>
+            </div>
+          </div>
+          <div class="brand-meta">
+            <div class="brand-name">UNIQ PIZZA HUB</div>
+            <div class="live-status-row">
+              <span class="pulse-dot"></span>
+              <span>Open Now &bull; Tohana</span>
+            </div>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <div class="search-shell" id="searchShell">
+            <i data-lucide="search" class="search-ico"></i>
+            <input
+              type="search"
+              id="searchInput"
+              class="search-field"
+              placeholder="Search pizzas, pasta, chai, shakes..."
+              aria-label="Search menu items"
+              autocomplete="off"
+            />
+            <span class="kbd-hint" aria-hidden="true">&#8984;K</span>
+            <button type="button" id="searchClearBtn" class="search-clear-btn" aria-label="Clear search">
+              <i data-lucide="x" style="width:14px;height:14px;"></i>
+            </button>
+          </div>
+
+          <span class="veg-guarantee" aria-label="100% Veg">
+            <span class="veg-fssai" style="margin-top:0;" aria-hidden="true"></span>
+            <span>100% Veg</span>
+          </span>
+        </div>
+    </header>
+  </div>
+
+  <!-- ========================
+       2. EDITORIAL HERO & MARQUEE STRIP
+       ======================== -->
+  <section class="hero-wrap" id="top">
+    <div class="hero-card">
+      <div class="hero-main">
+        <div class="hero-info-panel">
+          <div class="info-tile">
+            <div class="info-tile-head">
+              <span>Location</span>
+              <i data-lucide="map-pin" style="color:var(--red);"></i>
+            </div>
+            <div>
+              <div class="info-tile-val">Near IG Govt. College</div>
+              <div class="info-tile-sub">Bhuna Road, Tohana, Haryana</div>
+            </div>
+          </div>
+
+          <div class="info-tile">
+            <div class="info-tile-head">
+              <span>Dining Modes</span>
+              <i data-lucide="utensils" style="color:var(--green);"></i>
+            </div>
+            <div>
+              <div class="info-tile-val">Dine-In</div>
+              <div class="info-tile-sub" style="color:var(--green);font-weight:600;">Free Home Delivery</div>
+            </div>
+          </div>
+
+          <a href="https://wa.me/917495021216" target="_blank" rel="noopener noreferrer" class="info-tile">
+            <div class="info-tile-head">
+              <span>WhatsApp</span>
+              <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--green);" aria-hidden="true">
+                <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.94.55 3.79 1.56 5.39L2.46 21.8l4.54-1.08A10.03 10.03 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2Zm5.84 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.12.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-tile-val tabular">+91 7495021216</div>
+              <div class="info-tile-sub">Direct order desk</div>
+            </div>
+          </a>
+
+          <a href="https://instagram.com/uniqpizzahub" target="_blank" rel="noopener noreferrer" class="info-tile">
+            <div class="info-tile-head">
+              <span>Instagram</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red);" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"/>
+                <circle cx="12" cy="12" r="4.2"/>
+                <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+              </svg>
+            </div>
+            <div>
+              <div class="info-tile-val">@uniqpizzahub</div>
+              <div class="info-tile-sub">Fresh slices &amp; updates</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <div class="marquee-group">
+            <span class="marquee-item"><span class="marquee-dot"></span>Fresh Hand-Stretched Dough</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Loaded Mozzarella</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>100% Pure Veg Kitchen</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Dine-In</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Fast Delivery</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Hot Baked Kulhad Pizza</span>
+          </div>
+          <div class="marquee-group">
+            <span class="marquee-item"><span class="marquee-dot"></span>Fresh Hand-Stretched Dough</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Loaded Mozzarella</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>100% Pure Veg Kitchen</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Dine-In</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Fast Delivery</span>
+            <span class="marquee-item"><span class="marquee-dot"></span>Hot Baked Kulhad Pizza</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       3. SLIDING-PILL CATEGORY NAVIGATION
+       ======================== -->
+  <nav class="cat-sticky-wrap" id="catStickyWrap" aria-label="Menu Categories">
+    <div class="container">
+      <div class="cat-scroll-viewport" id="catScrollViewport">
+        <div class="cat-track" id="catTrack">
+          <div class="cat-slider-pill" id="catSliderPill"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================
+       4. MENU SECTIONS
+       ======================== -->
+  <main class="menu-main">
+    <div class="container">
+      <div class="filter-banner" id="filterBanner">
+        <span id="filterSummary">Showing UPH Specials</span>
+        <button type="button" class="filter-reset-btn" id="filterResetBtn">Show All Items</button>
+      </div>
+
+      <div id="menuSections"></div>
+
+      <div class="empty-box" id="emptyBox">
+        <h3>No matching dishes found</h3>
+        <p>Try searching for Margherita, Paneer, Maggi, Cold Coffee, or reset active filters.</p>
+        <button type="button" class="btn-magnetic" id="emptyResetBtn" style="margin:0 auto;">Reset Search &amp; Filters</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ========================
+       FOOTER
+       ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <a href="#top" class="footer-logo-link" aria-label="UNIQ PIZZA HUB Back to Top">
+        <img src="logo.jpg" alt="UNIQ PIZZA HUB" onerror="if(!this.dataset.tried){this.dataset.tried='1';var n=document.querySelector('#logoFrame img');if(n&&n.dataset.fallback){this.src=n.dataset.fallback;}else{this.closest('.footer-logo-link').classList.add('is-fallback');}}else{this.closest('.footer-logo-link').classList.add('is-fallback');}" />
+        <div class="logo-svg-fallback" aria-hidden="true" style="background:transparent;">
+          <svg width="42" height="42" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#C81E25" stroke-width="2.2"/>
+            <path d="M16 6L25.5 23.5H6.5L16 6Z" fill="#F7F2E8" stroke="#C81E25" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="16" cy="15.5" r="1.6" fill="#2E6F2D"/>
+            <circle cx="13.5" cy="19.5" r="1.5" fill="#C81E25"/>
+            <circle cx="18.8" cy="19.8" r="1.5" fill="#D98A2B"/>
+          </svg>
+        </div>
+      </a>
+
+      <div class="footer-nav-row">
+        <span>Near IG Govt. College, Bhuna Road, Tohana, Haryana</span>
+      </div>
+
+      <div class="footer-nav-row footer-social-row">
+        <a href="https://wa.me/917495021216" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="color:var(--green);" aria-hidden="true">
+            <path d="M12.04 2C6.51 2 2 6.48 2 12c0 1.94.55 3.79 1.56 5.39L2.46 21.8l4.54-1.08A10.03 10.03 0 0 0 12.04 22C17.56 22 22 17.52 22 12S17.56 2 12.04 2Zm5.84 14.12c-.25.7-1.45 1.34-2 1.42-.52.08-1.18.11-1.91-.12-.44-.14-1-.33-1.72-.64-3.03-1.31-5-4.37-5.15-4.57-.15-.2-1.23-1.64-1.23-3.12 0-1.49.78-2.22 1.05-2.52.27-.3.6-.38.8-.38h.58c.19 0 .44-.07.69.53.25.61.86 2.1.94 2.25.07.15.12.33.02.53-.1.2-.15.33-.3.51-.15.17-.32.39-.45.52-.15.15-.3.31-.13.61.18.3.78 1.29 1.68 2.09 1.15 1.03 2.13 1.35 2.43 1.5.3.15.48.12.66-.08.18-.2.76-.88.96-1.19.2-.3.4-.25.68-.15.28.1 1.76.83 2.06.98.3.15.5.22.58.35.07.12.07.72-.18 1.42Z"/>
+          </svg>
+          <span class="tabular">+91 7495021216</span>
+        </a>
+        <span class="footer-pipe" aria-hidden="true"></span>
+        <a href="https://instagram.com/uniqpizzahub" target="_blank" rel="noopener noreferrer" class="footer-social-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--red);" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4.2"/>
+            <circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/>
+          </svg>
+          <span>@uniqpizzahub</span>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================
+       5. FLOATING GLASS CART DOCK
+       ======================== -->
+  <div class="cart-dock-wrap" id="cartDockWrap" aria-live="polite">
+    <div class="cart-dock">
+      <div class="dock-left">
+        <div class="dock-badge tabular" id="dockCountBadge">0</div>
+        <div class="dock-meta">
+          <span class="dock-label" id="dockModeLabel">Cart Subtotal</span>
+          <span class="dock-total tabular" id="dockTotal">₹0</span>
+        </div>
+      </div>
+      <button type="button" class="dock-cta" id="openCheckoutBtn">
+        <span>Review &amp; Place Order &rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================
+       6. SLIDE-UP CHECKOUT DRAWER & CONFIRMATION
+       ======================== -->
+  <div class="drawer-scrim" id="drawerScrim"></div>
+  <aside class="checkout-drawer" id="checkoutDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerHeading">
+    <div class="drawer-pill-bar"></div>
+    <div class="drawer-head">
+      <h2 class="drawer-title" id="drawerHeading">Review &amp; Place Order</h2>
+      <div class="drawer-head-btns">
+        <button type="button" class="drawer-clear" id="clearCartBtn">Clear</button>
+        <button type="button" class="drawer-close" id="closeDrawerBtn" aria-label="Close">
+          <i data-lucide="x" style="width:17px;height:17px;"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-scroll">
+      <div class="drawer-list" id="drawerItems"></div>
+
+      <div class="summary-card">
+        <div class="sum-row">
+          <span>Item Subtotal (<span id="sumCount">0</span> items)</span>
+          <span class="tabular" id="sumSubtotal">₹0</span>
+        </div>
+        <div class="sum-row">
+          <span>Packaging / Delivery</span>
+          <span class="sum-free">FREE</span>
+        </div>
+        <div class="sum-div"></div>
+        <div class="sum-grand">
+          <span>Grand Total</span>
+          <span class="sum-grand-val tabular" id="sumGrand">₹0</span>
+        </div>
+      </div>
+
+      <form class="checkout-form" id="checkoutForm" novalidate>
+        <div>
+          <span class="fld-label">Order Type *</span>
+          <div class="order-mode-seg" id="orderModeSeg">
+            <button type="button" class="order-mode-btn active" data-mode="Dine-In">Dine-In</button>
+            <button type="button" class="order-mode-btn" data-mode="Home Delivery">Home Delivery</button>
+          </div>
+        </div>
+
+        <div class="fld-group">
+          <label class="fld-label" for="custName">Customer Name *</label>
+          <input type="text" id="custName" class="fld-input" placeholder="e.g. Rahul" required />
+        </div>
+
+        <div class="fld-group hidden" id="custLocGroup">
+          <label class="fld-label" for="custLocation">Delivery Address *</label>
+          <input type="text" id="custLocation" class="fld-input" placeholder="e.g. Near IG College, Tohana" required />
+        </div>
+
+        <div>
+          <label class="fld-label" for="chefNotes">Chef Instructions (Optional)</label>
+          <input type="text" id="chefNotes" class="fld-input" placeholder="e.g. Extra oregano &amp; chilli flakes" />
+        </div>
+
+        <p class="err-banner" id="errBanner"></p>
+      </form>
+    </div>
+
+    <div class="drawer-foot">
+      <button type="button" class="wa-submit-btn" id="waSubmitBtn">
+        <i data-lucide="send" style="width:17px;height:17px;"></i>
+        <span id="waSubmitLabel">Place Order on WhatsApp</span>
+      </button>
+    </div>
+
+    <!-- Multi-Stage Order Confirmation State -->
+    <div class="drawer-confirm-stage" id="drawerConfirmStage" role="status" aria-live="polite">
+      <div class="confirm-anim-box">
+        <div class="sparkle-burst" aria-hidden="true">
+          <span class="spark" style="background:var(--green);--tx:-48px;--ty:-46px;"></span>
+          <span class="spark" style="background:var(--gold);--tx:52px;--ty:-40px;"></span>
+          <span class="spark" style="background:var(--red);--tx:-54px;--ty:34px;"></span>
+          <span class="spark" style="background:var(--green);--tx:48px;--ty:42px;"></span>
+          <span class="spark" style="background:var(--gold);--tx:0px;--ty:-58px;"></span>
+          <span class="spark" style="background:var(--red);--tx:0px;--ty:58px;"></span>
+          <span class="spark" style="background:var(--green);--tx:-60px;--ty:-6px;"></span>
+          <span class="spark" style="background:var(--gold);--tx:60px;--ty:4px;"></span>
+        </div>
+        <svg class="confirm-svg" viewBox="0 0 90 90">
+          <circle class="confirm-circle-track" cx="45" cy="45" r="40"></circle>
+          <circle class="confirm-circle-draw" cx="45" cy="45" r="40"></circle>
+        </svg>
+        <svg style="position:absolute;width:40px;height:40px;" viewBox="0 0 40 40">
+          <polyline class="confirm-check-draw" points="9 21 17 29 31 13"></polyline>
+        </svg>
+      </div>
+      <h3 class="confirm-heading">Order Formatted!</h3>
+      <p class="confirm-status" id="confirmStatusText">Formatting your order table for Uniq Pizza Hub...</p>
+      <div class="confirm-progress-track">
+        <div class="confirm-progress-fill"></div>
+      </div>
+      <div class="confirm-fallback-actions" id="confirmFallbackActions">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="confirm-open-wa" id="confirmWaBtn">Open WhatsApp Receipt</a>
+        <button type="button" class="confirm-close-stage" id="confirmBackBtn">Back to Menu</button>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* =======================================================
+         1. COMPLETE MENU DATA (12 Categories, 157 Pure Veg Items)
+         ======================================================= */
+      const MENU_CATEGORIES = [
+        {
+          id: 'cat-1',
+          name: 'Pizza – Single & Double Topping',
+          shortName: 'Single & Double',
+          subtitle: 'Hand-stretched crust with fresh pure veg toppings',
+          items: [
+            { id: 'c1-1', name: 'Onion Pizza', desc: 'Single Topping', price: 120 },
+            { id: 'c1-2', name: 'Capsicum Pizza', desc: 'Single Topping', price: 120 },
+            { id: 'c1-3', name: 'Tomato Pizza', desc: 'Single Topping', price: 120 },
+            { id: 'c1-4', name: 'Corn Pizza', desc: 'Single Topping', price: 120 },
+            { id: 'c1-5', name: 'Onion + Paneer Pizza', desc: 'Double Topping', price: 170 },
+            { id: 'c1-6', name: 'Onion + Capsicum Pizza', desc: 'Double Topping', price: 170 },
+            { id: 'c1-7', name: 'Onion + Corn Pizza', desc: 'Double Topping', price: 170 },
+            { id: 'c1-8', name: 'Capsicum + Corn Pizza', desc: 'Double Topping', price: 170 }
+          ]
+        },
+        {
+          id: 'cat-2',
+          name: 'Simple Veg Pizza',
+          shortName: 'Simple Veg',
+          subtitle: 'Sizes: Regular • Medium • Large',
+          items: [
+            { id: 'c2-1', name: 'Margherita', desc: 'Loaded Mozzarella Cheese', sizes: { Regular: 140, Medium: 190, Large: 370 } },
+            { id: 'c2-2', name: 'Fresh Veg', desc: 'Onion, Capsicum', sizes: { Regular: 140, Medium: 190, Large: 370 } },
+            { id: 'c2-3', name: 'Veg Delight', desc: 'Capsicum, Tomato', sizes: { Regular: 140, Medium: 190, Large: 370 } }
+          ]
+        },
+        {
+          id: 'cat-3',
+          name: 'Pizza – Multiple Topping & Specials',
+          shortName: 'Specials Pizza',
+          subtitle: 'Sizes: Regular • Medium • Large',
+          items: [
+            { id: 'c3-1', name: 'Veg Supreme', desc: 'Corn, Onion, Capsicum, Mushroom, Black Olive', sizes: { Regular: 199, Medium: 389, Large: 539 } },
+            { id: 'c3-2', name: 'Veg Wonder', desc: 'Mushroom, Corn, Red Paprika, Jalapeno, Paneer', sizes: { Regular: 199, Medium: 389, Large: 539 } },
+            { id: 'c3-3', name: 'Veg Paradise', desc: 'Black Olive, Corn, Red Paprika, Capsicum', sizes: { Regular: 199, Medium: 389, Large: 539 } },
+            { id: 'c3-4', name: 'Cloud 9', desc: 'Onion, Tomato, Corn, Paneer, Capsicum, Jalapeno', sizes: { Regular: 199, Medium: 389, Large: 539 } },
+            { id: 'c3-5', name: 'Tikka Paneer Makhni', desc: 'Tomato, Onion, Capsicum, Paneer, Green Chilli', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-6', name: 'Paneer Rancho', desc: 'Tomato, Onion, Capsicum, Black Olive, Paneer', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-7', name: 'Veggie Spicy', desc: 'Tomato, Onion, Corn, Chilli, Capsicum', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-8', name: 'Corn Spicy', desc: 'Onion, Tomato, Corn, Chilli, Capsicum', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-9', name: 'Classic Pizza', desc: 'Black Olive, Jalapeno, Corn', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-10', name: 'Peppy Paneer', desc: 'Red Paprika, Capsicum, Paneer', sizes: { Regular: 180, Medium: 310, Large: 490 } },
+            { id: 'c3-11', name: 'UPH Special Pizza', desc: 'Onion, Tomato, Capsicum, Black Olive, Mushroom, Corn, Red Paprika', special: true, sizes: { Regular: 190, Medium: 415, Large: 515 } },
+            { id: 'c3-12', name: 'Kulhad Pizza', desc: 'Hot Baked Kulhad Cheese Pizza', special: true, price: 159 }
+          ]
+        },
+        {
+          id: 'cat-4',
+          name: 'Pizza Add-Ons',
+          shortName: 'Add-Ons',
+          subtitle: 'Sizes: Regular • Medium • Large',
+          items: [
+            { id: 'c4-1', name: 'Cheese Burst Crust', desc: 'Molten cheese-filled crust upgrade', sizes: { Regular: 20, Medium: 40, Large: 70 } },
+            { id: 'c4-2', name: 'Extra Veg Topping', desc: 'Choice of fresh garden topping', sizes: { Regular: 10, Medium: 20, Large: 40 } },
+            { id: 'c4-3', name: 'Extra Cheese', desc: 'Extra layer of creamy mozzarella', sizes: { Regular: 20, Medium: 30, Large: 50 } }
+          ]
+        },
+        {
+          id: 'cat-5',
+          name: 'Burgers & Wraps',
+          shortName: 'Burgers & Wraps',
+          subtitle: 'Crispy patties, melted cheese & toasted wraps',
+          items: [
+            { id: 'c5-1', name: 'Aloo Tikki Burger', price: 39 },
+            { id: 'c5-2', name: 'Veg Burger', price: 55 },
+            { id: 'c5-3', name: 'Double Veg Burger', price: 79 },
+            { id: 'c5-4', name: 'Mexican Burger', price: 79 },
+            { id: 'c5-5', name: 'Veg Cheese Burger', price: 79 },
+            { id: 'c5-6', name: 'Veg Paneer Burger', price: 89 },
+            { id: 'c5-7', name: 'Nacho Cheese Burger', price: 89 },
+            { id: 'c5-8', name: 'UPH Special Burger', special: true, price: 109 },
+            { id: 'c5-9', name: 'Potato Wrap', price: 80 },
+            { id: 'c5-10', name: 'Veg Wrap', price: 89 },
+            { id: 'c5-11', name: 'Mexican Wrap', price: 140 },
+            { id: 'c5-12', name: 'Desi Paneer Wrap', price: 140 },
+            { id: 'c5-13', name: 'Peri Peri Wrap', price: 140 }
+          ]
+        },
+        {
+          id: 'cat-6',
+          name: 'Sandwiches (4 Slices) & Subway',
+          shortName: 'Sandwiches & Sub',
+          subtitle: '4-slice jumbo sandwiches & freshly toasted subs',
+          items: [
+            { id: 'c6-1', name: 'Corn Mayo Sandwich', price: 70 },
+            { id: 'c6-2', name: 'Corn Masala Sandwich', price: 75 },
+            { id: 'c6-3', name: 'Bombay Kacha Sandwich', price: 90 },
+            { id: 'c6-4', name: 'Chilli Chatpata Sandwich', price: 85 },
+            { id: 'c6-5', name: 'Sev Onion Sandwich', price: 65 },
+            { id: 'c6-6', name: 'Tandoori Sandwich', price: 85 },
+            { id: 'c6-7', name: 'Veggie Grill Sandwich', price: 90 },
+            { id: 'c6-8', name: 'Paneer Takatak Sandwich', price: 110 },
+            { id: 'c6-9', name: 'Diet Sandwich', price: 110 },
+            { id: 'c6-10', name: 'Paneer Special Sandwich', price: 120 },
+            { id: 'c6-11', name: 'UPH Special Sandwich', special: true, price: 120 },
+            { id: 'c6-12', name: 'Paneer Tikka Sub', price: 180 },
+            { id: 'c6-13', name: 'Aloo Patty Sub', price: 165 },
+            { id: 'c6-14', name: 'Hara Bhara Sub', price: 165 },
+            { id: 'c6-15', name: 'Mexican Sub', price: 165 }
+          ]
+        },
+        {
+          id: 'cat-7',
+          name: 'Pasta, Maggi & Momos',
+          shortName: 'Pasta, Maggi & Momos',
+          subtitle: 'Creamy pastas, hot Maggi bowls & steamed bites',
+          items: [
+            { id: 'c7-1', name: 'Red Sauce Pasta', price: 110 },
+            { id: 'c7-2', name: 'White Sauce Pasta', price: 140 },
+            { id: 'c7-3', name: 'Mix Sauce Pasta', price: 140 },
+            { id: 'c7-4', name: 'Tandoori Pasta', price: 139 },
+            { id: 'c7-5', name: 'Pink Pasta', price: 149 },
+            { id: 'c7-6', name: 'Plain Maggi', price: 40 },
+            { id: 'c7-7', name: 'Double Maggi', price: 50 },
+            { id: 'c7-8', name: 'Corn Cheese Maggi', price: 59 },
+            { id: 'c7-9', name: 'Vegetable Maggi', price: 59 },
+            { id: 'c7-10', name: 'Schezwan Maggi', price: 60 },
+            { id: 'c7-11', name: 'Cheese & Butter Maggi', price: 65 },
+            { id: 'c7-12', name: 'Tandoori Maggi', price: 79 },
+            { id: 'c7-13', name: 'Paneer Maggi', price: 79 },
+            { id: 'c7-14', name: 'UPH Special Maggi', special: true, price: 110 },
+            { id: 'c7-15', name: 'Veg Momos', price: 90 },
+            { id: 'c7-16', name: 'Spring Roll', price: 110 },
+            { id: 'c7-17', name: 'Paneer Momos', price: 120 }
+          ]
+        },
+        {
+          id: 'cat-8',
+          name: 'Sides, Fries & Crispy Paneer',
+          shortName: 'Sides & Fries',
+          subtitle: 'Golden fries, garlic breads, buns & crispy paneer',
+          items: [
+            { id: 'c8-1', name: 'Plain French Fries', price: 89 },
+            { id: 'c8-2', name: 'Cheese Shots', price: 89 },
+            { id: 'c8-3', name: 'Masala Fries', price: 100 },
+            { id: 'c8-4', name: 'Mix Loaded Fries', price: 119 },
+            { id: 'c8-5', name: 'Cheese Calzone', price: 129 },
+            { id: 'c8-6', name: 'Stuffed Garlic Bread', price: 149 },
+            { id: 'c8-7', name: 'Hara Bhara Aloo Patties', price: 165 },
+            { id: 'c8-8', name: 'Paneer Tikka', price: 165 },
+            { id: 'c8-9', name: 'Peri Peri Paneer Sticks', price: 170 },
+            { id: 'c8-10', name: 'Maska Bun', price: 15 },
+            { id: 'c8-11', name: 'Garlic Bun', price: 25 },
+            { id: 'c8-12', name: 'Plain Garlic Bun', price: 40 },
+            { id: 'c8-13', name: 'Round Cheese Garlic', price: 65 },
+            { id: 'c8-14', name: 'Garlic Shots', price: 70 }
+          ]
+        },
+        {
+          id: 'cat-9',
+          name: 'Healthy Feast & Poha Specials',
+          shortName: 'Healthy & Poha',
+          subtitle: 'Fresh salads, sweet corn & homestyle poha specials',
+          items: [
+            { id: 'c9-1', name: 'Sweet Corn', sizes: { Medium: 30, Large: 50 } },
+            { id: 'c9-2', name: 'Masala Sweet Corn', sizes: { Large: 70 } },
+            { id: 'c9-3', name: 'Onion Salad', sizes: { Medium: 35, Large: 55 } },
+            { id: 'c9-4', name: 'Gym Salad', price: 119 },
+            { id: 'c9-5', name: 'Fruit Salad', price: 129 },
+            { id: 'c9-6', name: 'Paneer Salad', price: 160 },
+            { id: 'c9-7', name: 'Chai Thali (Chai + Poha)', price: 159 },
+            { id: 'c9-8', name: 'Poha (Single Plate)', price: 139 },
+            { id: 'c9-9', name: 'Desi Ghee Churi', price: 65 }
+          ]
+        },
+        {
+          id: 'cat-10',
+          name: 'Chai, Hot Coffee & Hot Milk',
+          shortName: 'Chai & Hot Brews',
+          subtitle: 'Sizes: Medium (M) • Large (L)',
+          items: [
+            { id: 'c10-1', name: 'Adrak Chai', sizes: { M: 30, L: 40 } },
+            { id: 'c10-2', name: 'Rose Chai', sizes: { M: 35, L: 50 } },
+            { id: 'c10-3', name: 'Paan Chai', sizes: { M: 45, L: 60 } },
+            { id: 'c10-4', name: 'Chocolate Chai', sizes: { M: 45, L: 60 } },
+            { id: 'c10-5', name: 'Elaichi Chai', sizes: { M: 45, L: 60 } },
+            { id: 'c10-6', name: 'Kesar Chai', sizes: { M: 50, L: 60 } },
+            { id: 'c10-7', name: 'Gurh Chai', sizes: { M: 50, L: 60 } },
+            { id: 'c10-8', name: 'Masala Chai', sizes: { M: 45, L: 60 } },
+            { id: 'c10-9', name: 'Hot Coffee', sizes: { M: 35, L: 50 } },
+            { id: 'c10-10', name: 'Strong Hot Coffee', sizes: { M: 55, L: 70 } },
+            { id: 'c10-11', name: 'Choco Hot Coffee', sizes: { M: 55, L: 70 } },
+            { id: 'c10-12', name: 'Strong Choco Hot Coffee', sizes: { M: 60, L: 75 } },
+            { id: 'c10-13', name: 'Black Hot Coffee', sizes: { M: 50, L: 65 } },
+            { id: 'c10-14', name: 'Caramel Hot Coffee', sizes: { M: 55, L: 65 } },
+            { id: 'c10-15', name: 'Gurhwala Doodh', sizes: { M: 35, L: 55 } },
+            { id: 'c10-16', name: 'Kesar Doodh', sizes: { M: 45, L: 65 } },
+            { id: 'c10-17', name: 'Elaichi Doodh', sizes: { M: 45, L: 65 } },
+            { id: 'c10-18', name: 'Choco Milk', sizes: { M: 45, L: 65 } }
+          ]
+        },
+        {
+          id: 'cat-11',
+          name: 'Cold Coffee, Shakes, Lassi & Mocktails',
+          shortName: 'Shakes & Mocktails',
+          subtitle: 'Chilled coffees, thick shakes, lassi & refreshing coolers',
+          items: [
+            { id: 'c11-1', name: 'Plain Cold Coffee (L)', price: 109 },
+            { id: 'c11-2', name: 'Strong Cold Coffee (L)', price: 109 },
+            { id: 'c11-3', name: 'Choco Cold Coffee (L)', price: 109 },
+            { id: 'c11-4', name: 'Cold Coffee with Ice Cream (L)', price: 120 },
+            { id: 'c11-5', name: 'Brownie Coffee (L)', price: 119 },
+            { id: 'c11-6', name: 'Caramel Coffee (L)', price: 109 },
+            { id: 'c11-7', name: 'UPH Special Coffee (L)', special: true, price: 119 },
+            { id: 'c11-8', name: 'Strawberry Shake', price: 89 },
+            { id: 'c11-9', name: 'Butterscotch Shake', price: 89 },
+            { id: 'c11-10', name: 'Vanilla Shake', price: 99 },
+            { id: 'c11-11', name: 'Paan Shot Shake', price: 109 },
+            { id: 'c11-12', name: 'Oreo Milk Shake', price: 109 },
+            { id: 'c11-13', name: 'Dairy Milk Shake', price: 109 },
+            { id: 'c11-14', name: 'Brownie Shake', price: 119 },
+            { id: 'c11-15', name: 'KitKat Shake', price: 119 },
+            { id: 'c11-16', name: 'Bubblegum Shake', price: 109 },
+            { id: 'c11-17', name: 'Black Currant Shake', price: 109 },
+            { id: 'c11-18', name: 'Blueberry Shake', price: 109 },
+            { id: 'c11-19', name: 'Caramel Shake', price: 109 },
+            { id: 'c11-20', name: 'Mango Lassi', price: 80 },
+            { id: 'c11-21', name: 'Strawberry Lassi', price: 90 },
+            { id: 'c11-22', name: 'Blueberry Lassi', price: 90 },
+            { id: 'c11-23', name: 'Black Currant Lassi', price: 90 },
+            { id: 'c11-24', name: 'Sweet Lassi', price: 60 },
+            { id: 'c11-25', name: 'Salted Lassi', price: 60 },
+            { id: 'c11-26', name: 'Virgin Mojito', price: 79 },
+            { id: 'c11-27', name: 'Paan Mojito', price: 109 },
+            { id: 'c11-28', name: 'Peach Mojito', price: 109 },
+            { id: 'c11-29', name: 'Watermelon Mojito', price: 99 },
+            { id: 'c11-30', name: 'Black Tangy Mojito', price: 109 },
+            { id: 'c11-31', name: 'Blueberry Mojito', price: 99 },
+            { id: 'c11-32', name: 'Raspberry Mojito', price: 109 },
+            { id: 'c11-33', name: 'Lemon Ice Tea', price: 79 },
+            { id: 'c11-34', name: 'Soda Ice Tea', price: 99 },
+            { id: 'c11-35', name: 'Plain Ice Tea', price: 69 },
+            { id: 'c11-36', name: 'Blue Curacao Mojito', price: 109 },
+            { id: 'c11-37', name: 'Green Apple Mojito', price: 109 },
+            { id: 'c11-38', name: 'Lemonade', price: 79 },
+            { id: 'c11-39', name: 'Masala Lemonade', price: 79 }
+          ]
+        },
+        {
+          id: 'cat-12',
+          name: 'Desserts & Ice Cream',
+          shortName: 'Desserts',
+          subtitle: 'Warm chocolate brownies, molten lava & Amul treats',
+          items: [
+            { id: 'c12-1', name: 'Choco Lava', price: 60 },
+            { id: 'c12-2', name: 'Brownie Walnut', price: 69 },
+            { id: 'c12-3', name: 'Brownie with Ice Cream', price: 100 },
+            { id: 'c12-4', name: 'Brownie Crunch with Ice Cream', price: 109 },
+            { id: 'c12-5', name: 'Amul Cup', price: 55 },
+            { id: 'c12-6', name: 'Amul Cone', price: 55 }
+          ]
+        }
+      ];
+
+      const WHATSAPP_NUMBER = '917495021216';
+      const CART_KEY = 'uph_v2_cart';
+      const PROFILE_KEY = 'uph_v2_profile';
+
+      /* =======================================================
+         2. STATE & INDEXING
+         ======================================================= */
+      const itemMap = new Map();
+      const sizeState = new Map();
+      MENU_CATEGORIES.forEach(cat => {
+        cat.items.forEach(item => {
+          itemMap.set(item.id, item);
+          if (item.sizes) {
+            sizeState.set(item.id, Object.keys(item.sizes)[0]);
+          }
+        });
+      });
+
+      let cart = loadStorage(CART_KEY, {});
+      let searchTerm = '';
+      let orderMode = 'Dine-In';
+      let activeCatId = MENU_CATEGORIES[0].id;
+      let redirectTimeout = null;
+      let revealObserver = null;
+
+      /* =======================================================
+         3. DOM REFERENCES
+         ======================================================= */
+      const glassNavWrap = document.getElementById('glassNavWrap');
+      const glassNav = document.getElementById('glassNav');
+      const catStickyWrap = document.getElementById('catStickyWrap');
+      const catScrollViewport = document.getElementById('catScrollViewport');
+      const catTrack = document.getElementById('catTrack');
+      const catSliderPill = document.getElementById('catSliderPill');
+
+      const searchShell = document.getElementById('searchShell');
+      const searchInput = document.getElementById('searchInput');
+      const searchClearBtn = document.getElementById('searchClearBtn');
+
+      const filterBanner = document.getElementById('filterBanner');
+      const filterSummary = document.getElementById('filterSummary');
+      const filterResetBtn = document.getElementById('filterResetBtn');
+      const menuSections = document.getElementById('menuSections');
+      const emptyBox = document.getElementById('emptyBox');
+      const emptyResetBtn = document.getElementById('emptyResetBtn');
+
+      const cartDockWrap = document.getElementById('cartDockWrap');
+      const dockCountBadge = document.getElementById('dockCountBadge');
+      const dockModeLabel = document.getElementById('dockModeLabel');
+      const dockTotal = document.getElementById('dockTotal');
+      const openCheckoutBtn = document.getElementById('openCheckoutBtn');
+
+      const drawerScrim = document.getElementById('drawerScrim');
+      const checkoutDrawer = document.getElementById('checkoutDrawer');
+      const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+      const clearCartBtn = document.getElementById('clearCartBtn');
+      const drawerItems = document.getElementById('drawerItems');
+      const sumCount = document.getElementById('sumCount');
+      const sumSubtotal = document.getElementById('sumSubtotal');
+      const sumGrand = document.getElementById('sumGrand');
+
+      const orderModeSeg = document.getElementById('orderModeSeg');
+      const custName = document.getElementById('custName');
+      const custLocGroup = document.getElementById('custLocGroup');
+      const custLocation = document.getElementById('custLocation');
+      const chefNotes = document.getElementById('chefNotes');
+      const errBanner = document.getElementById('errBanner');
+      const waSubmitBtn = document.getElementById('waSubmitBtn');
+      const waSubmitLabel = document.getElementById('waSubmitLabel');
+
+      const drawerConfirmStage = document.getElementById('drawerConfirmStage');
+      const confirmStatusText = document.getElementById('confirmStatusText');
+      const confirmFallbackActions = document.getElementById('confirmFallbackActions');
+      const confirmWaBtn = document.getElementById('confirmWaBtn');
+      const confirmBackBtn = document.getElementById('confirmBackBtn');
+
+      /* =======================================================
+         4. UTILITIES
+         ======================================================= */
+      function loadStorage(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch {
+          return fallback;
+        }
+      }
+
+      function saveStorage(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch {}
+      }
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function rupee(n) {
+        return `₹${n.toLocaleString('en-IN')}`;
+      }
+
+      function cartKey(itemId, size) {
+        return size ? `${itemId}__${size}` : itemId;
+      }
+
+      function itemPrice(item, size) {
+        return item.sizes ? item.sizes[size || Object.keys(item.sizes)[0]] : item.price;
+      }
+
+      function totals() {
+        const entries = Object.entries(cart);
+        let qty = 0;
+        let amt = 0;
+        for (const [, e] of entries) {
+          qty += e.qty;
+          amt += e.unitPrice * e.qty;
+        }
+        return { entries, qty, amt };
+      }
+
+      function syncStickyOffsets() {
+        const navH = glassNavWrap.offsetHeight || 76;
+        const catH = catStickyWrap.offsetHeight || 60;
+        document.documentElement.style.setProperty('--nav-height', `${navH}px`);
+        document.documentElement.style.setProperty('--catbar-height', `${catH}px`);
+      }
+
+      /* =======================================================
+         5. SLIDING-PILL CATEGORY BAR
+         ======================================================= */
+      function buildCategoryTabs() {
+        const tabsHtml = MENU_CATEGORIES.map(c => `
+          <button type="button" class="cat-tab ${c.id === activeCatId ? 'active' : ''}" data-cat="${c.id}">
+            ${esc(c.shortName)}
+          </button>
+        `).join('');
+        catTrack.insertAdjacentHTML('beforeend', tabsHtml);
+        requestAnimationFrame(() => positionCatSlider(activeCatId, false));
+      }
+
+      function positionCatSlider(catId, scrollCenter = true) {
+        activeCatId = catId;
+        const tabs = catTrack.querySelectorAll('.cat-tab');
+        let activeTab = null;
+        tabs.forEach(t => {
+          const match = t.dataset.cat === catId;
+          t.classList.toggle('active', match);
+          if (match) activeTab = t;
+        });
+        if (!activeTab) return;
+
+        catSliderPill.style.width = `${activeTab.offsetWidth}px`;
+        catSliderPill.style.transform = `translateX(${activeTab.offsetLeft}px)`;
+
+        if (scrollCenter) {
+          const targetScroll = activeTab.offsetLeft - (catScrollViewport.clientWidth / 2) + (activeTab.offsetWidth / 2);
+          catScrollViewport.scrollTo({ left: Math.max(0, targetScroll), behavior: 'smooth' });
+        }
+      }
+
+      /* =======================================================
+         6. SEGMENTED SIZE SLIDER & MORPHING CTA RENDER
+         ======================================================= */
+      function renderCtaHtml(item, activeSize) {
+        const entry = cart[cartKey(item.id, activeSize)];
+        if (entry && entry.qty > 0) {
+          return `
+            <div class="qty-stepper" data-id="${item.id}" data-size="${esc(activeSize || '')}">
+              <button type="button" class="qty-btn" data-act="dec" aria-label="Decrease quantity">&minus;</button>
+              <span class="qty-val tabular">${entry.qty}</span>
+              <button type="button" class="qty-btn" data-act="inc" aria-label="Increase quantity">+</button>
+            </div>
+          `;
+        }
+        return `
+          <button type="button" class="add-pill-btn" data-act="add" data-id="${item.id}" data-size="${esc(activeSize || '')}">
+            + Add
+          </button>
+        `;
+      }
+
+      function positionSizeThumb(segEl) {
+        if (!segEl) return;
+        const thumb = segEl.querySelector('.size-thumb');
+        const activeBtn = segEl.querySelector('.size-opt.active');
+        if (!thumb || !activeBtn) return;
+        thumb.style.width = `${activeBtn.offsetWidth}px`;
+        thumb.style.transform = `translateX(${activeBtn.offsetLeft}px)`;
+      }
+
+      function positionAllSizeThumbs() {
+        menuSections.querySelectorAll('.size-seg').forEach(positionSizeThumb);
+      }
+
+      function setupStaggerReveal() {
+        if (revealObserver) revealObserver.disconnect();
+        const cards = Array.from(menuSections.querySelectorAll('.dish-card'));
+        if (!('IntersectionObserver' in window)) {
+          cards.forEach(c => c.classList.add('revealed'));
+          return;
+        }
+
+        revealObserver = new IntersectionObserver((entries) => {
+          let wave = 0;
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            el.style.transitionDelay = `${Math.min(wave * 35, 175)}ms`;
+            el.classList.add('revealed');
+            wave += 1;
+            revealObserver.unobserve(el);
+            setTimeout(() => { el.style.transitionDelay = '0ms'; }, 600);
+          });
+        }, { threshold: 0.06, rootMargin: '0px 0px -24px 0px' });
+
+        cards.forEach(c => revealObserver.observe(c));
+      }
+
+      function renderMenu() {
+        const q = searchTerm.trim().toLowerCase();
+        const filtered = MENU_CATEGORIES.map((cat, idx) => {
+          const catHit = q && cat.name.toLowerCase().includes(q);
+          const items = cat.items.filter(item => {
+            if (!q) return true;
+            if (catHit) return true;
+            return item.name.toLowerCase().includes(q) || (item.desc && item.desc.toLowerCase().includes(q));
+          });
+          return { ...cat, num: String(idx + 1).padStart(2, '0'), items };
+        }).filter(c => c.items.length > 0);
+
+        const hasFilter = Boolean(q);
+        if (hasFilter) {
+          const count = filtered.reduce((acc, c) => acc + c.items.length, 0);
+          filterSummary.textContent = `Showing ${count} dish${count === 1 ? '' : 'es'} for "${searchTerm.trim()}"`;
+          filterBanner.classList.add('visible');
+        } else {
+          filterBanner.classList.remove('visible');
+        }
+
+        if (filtered.length === 0) {
+          menuSections.innerHTML = '';
+          emptyBox.classList.add('visible');
+          return;
+        }
+        emptyBox.classList.remove('visible');
+
+        menuSections.innerHTML = filtered.map(cat => {
+          const cardsHtml = cat.items.map(item => {
+            const sizeKeys = item.sizes ? Object.keys(item.sizes) : null;
+            const activeSize = sizeKeys ? (sizeState.get(item.id) || sizeKeys[0]) : '';
+            const price = itemPrice(item, activeSize);
+
+            const inCart = sizeKeys
+              ? sizeKeys.some(s => (cart[cartKey(item.id, s)]?.qty || 0) > 0)
+              : (cart[cartKey(item.id, '')]?.qty || 0) > 0;
+
+            let sizesBlock = '';
+            if (sizeKeys) {
+              if (sizeKeys.length === 1) {
+                sizesBlock = `<span class="size-single-tag">${esc(sizeKeys[0])}</span>`;
+              } else {
+                sizesBlock = `
+                  <div class="size-seg" data-seg-for="${item.id}">
+                    <div class="size-thumb"></div>
+                    ${sizeKeys.map(sz => `
+                      <button
+                        type="button"
+                        class="size-opt ${sz === activeSize ? 'active' : ''}"
+                        data-act="size"
+                        data-id="${item.id}"
+                        data-size="${esc(sz)}"
+                      >${esc(sz)}</button>
+                    `).join('')}
+                  </div>
+                `;
+              }
+            }
+
+            const hintHtml = sizeKeys && sizeKeys.length > 1
+              ? `<span class="dish-size-hint" data-hint-for="${item.id}">&middot; ${esc(activeSize)}</span>`
+              : '';
+
+            return `
+              <article class="dish-card ${inCart ? 'in-cart' : ''}" data-card="${item.id}">
+                <div>
+                  <div class="card-head">
+                    <div class="card-title-row">
+                      <span class="veg-fssai" title="100% Pure Veg"></span>
+                      <h3 class="dish-name">${esc(item.name)}</h3>
+                    </div>
+                    ${item.special ? `<span class="uph-ribbon">&#10022; UPH Special</span>` : ''}
+                  </div>
+                  ${item.desc ? `<p class="dish-desc">${esc(item.desc)}</p>` : ''}
+                  ${sizesBlock}
+                </div>
+                <div class="card-foot">
+                  <div class="price-wrap">
+                    <span class="dish-price tabular" data-price="${item.id}">${rupee(price)}</span>
+                    ${hintHtml}
+                  </div>
+                  <div class="cta-morph" data-cta="${item.id}">
+                    ${renderCtaHtml(item, activeSize)}
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          return `
+            <section class="menu-section" id="${cat.id}" data-sec="${cat.id}">
+              <div class="sec-head">
+                <div>
+                  <div class="sec-kicker tabular">Section ${cat.num}</div>
+                  <h2 class="sec-title">${esc(cat.name)}</h2>
+                  ${cat.subtitle ? `<p class="sec-sub">${esc(cat.subtitle)}</p>` : ''}
+                </div>
+                <span class="sec-count tabular">${cat.items.length} items</span>
+              </div>
+              <div class="menu-grid">${cardsHtml}</div>
+            </section>
+          `;
+        }).join('');
+
+        requestAnimationFrame(() => {
+          positionAllSizeThumbs();
+          setupStaggerReveal();
+        });
+      }
+
+      function refreshSingleCard(itemId) {
+        const card = menuSections.querySelector(`[data-card="${itemId}"]`);
+        if (!card) return;
+        const item = itemMap.get(itemId);
+        if (!item) return;
+
+        const sizeKeys = item.sizes ? Object.keys(item.sizes) : null;
+        const activeSize = sizeKeys ? (sizeState.get(itemId) || sizeKeys[0]) : '';
+        const price = itemPrice(item, activeSize);
+
+        const priceEl = card.querySelector(`[data-price="${itemId}"]`);
+        if (priceEl) {
+          priceEl.textContent = rupee(price);
+          priceEl.classList.remove('digit-pop');
+          void priceEl.offsetWidth;
+          priceEl.classList.add('digit-pop');
+        }
+
+        const hintEl = card.querySelector(`[data-hint-for="${itemId}"]`);
+        if (hintEl) hintEl.textContent = `· ${activeSize}`;
+
+        const seg = card.querySelector(`[data-seg-for="${itemId}"]`);
+        if (seg) {
+          seg.querySelectorAll('.size-opt').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.size === activeSize);
+          });
+          positionSizeThumb(seg);
+        }
+
+        const ctaEl = card.querySelector(`[data-cta="${itemId}"]`);
+        if (ctaEl) ctaEl.innerHTML = renderCtaHtml(item, activeSize);
+
+        const inCart = sizeKeys
+          ? sizeKeys.some(s => (cart[cartKey(itemId, s)]?.qty || 0) > 0)
+          : (cart[cartKey(itemId, '')]?.qty || 0) > 0;
+        card.classList.toggle('in-cart', inCart);
+      }
+
+      /* =======================================================
+         7. CART & CHECKOUT DRAWER
+         ======================================================= */
+      function addItem(itemId, size) {
+        const item = itemMap.get(itemId);
+        if (!item) return;
+        const k = cartKey(itemId, size);
+        if (!cart[k]) {
+          cart[k] = {
+            itemId,
+            name: item.name,
+            size: size || '',
+            unitPrice: itemPrice(item, size),
+            qty: 0
+          };
+        }
+        cart[k].qty += 1;
+        saveStorage(CART_KEY, cart);
+        refreshSingleCard(itemId);
+        syncCartUI(true);
+      }
+
+      function changeQty(key, delta) {
+        const entry = cart[key];
+        if (!entry) return;
+        const id = entry.itemId;
+        entry.qty += delta;
+        if (entry.qty <= 0) delete cart[key];
+        saveStorage(CART_KEY, cart);
+        refreshSingleCard(id);
+        syncCartUI(true);
+      }
+
+      function clearAllCart() {
+        const ids = new Set(Object.values(cart).map(e => e.itemId));
+        cart = {};
+        saveStorage(CART_KEY, cart);
+        ids.forEach(refreshSingleCard);
+        syncCartUI(false);
+        closeDrawer();
+      }
+
+      function syncCartUI(animateBump = false) {
+        const { entries, qty, amt } = totals();
+
+        if (qty > 0) {
+          dockCountBadge.textContent = qty;
+          if (animateBump) {
+            dockCountBadge.classList.remove('bump');
+            void dockCountBadge.offsetWidth;
+            dockCountBadge.classList.add('bump');
+          }
+          dockModeLabel.textContent = `${qty} ${qty === 1 ? 'Item' : 'Items'} • ${orderMode}`;
+          dockTotal.textContent = rupee(amt);
+          cartDockWrap.classList.add('visible');
+          document.body.classList.add('has-cart');
+        } else {
+          cartDockWrap.classList.remove('visible');
+          document.body.classList.remove('has-cart');
+          if (checkoutDrawer.classList.contains('open')) closeDrawer();
+        }
+
+        sumCount.textContent = qty;
+        sumSubtotal.textContent = rupee(amt);
+        sumGrand.textContent = rupee(amt);
+        waSubmitLabel.textContent = qty > 0
+          ? `Place Order on WhatsApp • ${rupee(amt)}`
+          : 'Place Order on WhatsApp';
+
+        drawerItems.innerHTML = entries.map(([key, e]) => `
+          <div class="line-item">
+            <div class="line-info">
+              <div class="line-top">
+                <span class="veg-fssai" aria-hidden="true"></span>
+                <span class="line-name">${esc(e.name)}${e.size ? ` (${esc(e.size)})` : ''}</span>
+              </div>
+              <div class="line-rate tabular">${rupee(e.unitPrice)} &times; ${e.qty}</div>
+            </div>
+            <div class="line-stepper">
+              <button type="button" data-key="${esc(key)}" data-delta="-1" aria-label="Decrease">&minus;</button>
+              <span class="tabular">${e.qty}</span>
+              <button type="button" data-key="${esc(key)}" data-delta="1" aria-label="Increase">+</button>
+            </div>
+            <div class="line-total tabular">${rupee(e.unitPrice * e.qty)}</div>
+          </div>
+        `).join('');
+      }
+
+      function openDrawer() {
+        if (totals().qty === 0) return;
+        errBanner.classList.remove('visible');
+        custName.classList.remove('err');
+        custLocation.classList.remove('err');
+        drawerConfirmStage.classList.remove('visible');
+        drawerScrim.classList.add('open');
+        checkoutDrawer.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeDrawer() {
+        if (redirectTimeout) clearTimeout(redirectTimeout);
+        drawerConfirmStage.classList.remove('visible');
+        drawerScrim.classList.remove('open');
+        checkoutDrawer.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function setMode(mode) {
+        orderMode = mode;
+        const isDelivery = mode === 'Home Delivery';
+        orderModeSeg.querySelectorAll('.order-mode-btn').forEach(b => {
+          b.classList.toggle('active', b.dataset.mode === mode);
+        });
+        custLocGroup.classList.toggle('hidden', !isDelivery);
+        const { qty } = totals();
+        if (qty > 0) {
+          dockModeLabel.textContent = `${qty} ${qty === 1 ? 'Item' : 'Items'} • ${orderMode}`;
+        }
+        if (!isDelivery) custLocation.classList.remove('err');
+        errBanner.classList.remove('visible');
+      }
+
+      /* =======================================================
+         8. MONOSPACE TABLE RECEIPT & MULTI-STAGE CONFIRMATION
+         ======================================================= */
+      function shortSize(e) {
+        if (e.size) {
+          const map = { Regular: 'Reg', Medium: 'Med', Large: 'Lrg', M: 'M', L: 'L' };
+          return map[e.size] || e.size.slice(0, 3);
+        }
+        if (/\(L\)$/i.test(e.name)) return 'L';
+        if (/\(M\)$/i.test(e.name)) return 'M';
+        return '-';
+      }
+
+      function wrapName(name, maxLen) {
+        if (name.length <= maxLen) return [name];
+        const words = name.split(' ');
+        const lines = [];
+        let cur = '';
+        for (const w of words) {
+          if (!cur) cur = w.length > maxLen ? w.slice(0, maxLen) : w;
+          else if ((cur + ' ' + w).length <= maxLen) cur += ' ' + w;
+          else {
+            lines.push(cur);
+            cur = w.length > maxLen ? w.slice(0, maxLen) : w;
+          }
+        }
+        if (cur) lines.push(cur);
+        return lines;
+      }
+
+      function formatWhatsAppReceipt(name, loc, note) {
+        const { entries, qty, amt } = totals();
+        const WIDTH = 36;
+        const DIV = '-'.repeat(WIDTH);
+        const header = 'Item                Size Qty     Amt';
+
+        const rows = [];
+        for (const [, e] of entries) {
+          const sz = shortSize(e);
+          const qStr = String(e.qty);
+          const aStr = `₹${e.unitPrice * e.qty}`;
+          const nameLines = wrapName(e.name, 19);
+          nameLines.forEach((line, i) => {
+            if (i === nameLines.length - 1) {
+              const c1 = line.padEnd(19, ' ');
+              const c2 = sz.length === 1 ? ` ${sz}  ` : sz.padEnd(4, ' ');
+              const c3 = qStr.padStart(3, ' ');
+              const c4 = aStr.padStart(7, ' ');
+              rows.push(`${c1} ${c2} ${c3} ${c4}`);
+            } else {
+              rows.push(line);
+            }
+          });
+        }
+
+        const leftTot = `TOTAL ITEMS: ${qty}`;
+        const rightTot = `BILL: ₹${amt}`;
+        const spaces = ' '.repeat(Math.max(2, WIDTH - leftTot.length - rightTot.length));
+
+        const out = [
+          '*🍕 NEW ORDER — UNIQ PIZZA HUB*',
+          `*Mode:* ${orderMode} | *Name:* ${name}`
+        ];
+
+        if (orderMode === 'Home Delivery' && loc) {
+          out.push(`*Address:* ${loc}`);
+        }
+
+        out.push('');
+        out.push('```');
+        out.push(header);
+        out.push(DIV);
+        rows.forEach(r => out.push(r));
+        out.push(DIV);
+        out.push(`${leftTot}${spaces}${rightTot}`);
+        out.push('```');
+
+        if (note) out.push(`*Note:* ${note}`);
+        return out.join('\n');
+      }
+
+      function submitWhatsAppOrder() {
+        if (totals().qty === 0) return;
+
+        const name = custName.value.trim();
+        const loc = custLocation.value.trim();
+        const note = chefNotes.value.trim();
+
+        custName.classList.remove('err');
+        custLocation.classList.remove('err');
+        errBanner.classList.remove('visible');
+
+        if (!name) {
+          custName.classList.add('err');
+          custName.focus();
+          errBanner.textContent = 'Please enter customer name.';
+          errBanner.classList.add('visible');
+          return;
+        }
+
+        if (orderMode === 'Home Delivery' && !loc) {
+          custLocation.classList.add('err');
+          custLocation.focus();
+          errBanner.textContent = 'Please enter your Delivery Address.';
+          errBanner.classList.add('visible');
+          return;
+        }
+
+        saveStorage(PROFILE_KEY, { name, mode: orderMode });
+
+        const receipt = formatWhatsAppReceipt(name, loc, note);
+        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(receipt)}`;
+
+        if (redirectTimeout) clearTimeout(redirectTimeout);
+        confirmStatusText.textContent = 'Formatting your order table for Uniq Pizza Hub...';
+        confirmFallbackActions.classList.remove('visible');
+        confirmWaBtn.href = url;
+
+        drawerConfirmStage.classList.remove('visible');
+        void drawerConfirmStage.offsetWidth;
+        drawerConfirmStage.classList.add('visible');
+
+        redirectTimeout = setTimeout(() => {
+          const popup = window.open(url, '_blank', 'noopener,noreferrer');
+          confirmStatusText.textContent = popup
+            ? 'WhatsApp opened! Tap send to place your order.'
+            : 'Order ready — tap below to open WhatsApp.';
+          confirmFallbackActions.classList.add('visible');
+        }, 1300);
+      }
+
+      /* =======================================================
+         9. EVENTS & INTERACTIVE PHYSICS
+         ======================================================= */
+      // Cursor-tracking spotlight on menu cards
+      menuSections.addEventListener('pointermove', e => {
+        const card = e.target.closest('.dish-card');
+        if (!card) return;
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+      }, { passive: true });
+
+      // Menu delegation (size selection, + Add, - / + stepper)
+      menuSections.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        if (act === 'size') {
+          sizeState.set(btn.dataset.id, btn.dataset.size);
+          refreshSingleCard(btn.dataset.id);
+        } else if (act === 'add') {
+          addItem(btn.dataset.id, btn.dataset.size);
+        } else if (act === 'inc' || act === 'dec') {
+          const stepper = btn.closest('.qty-stepper');
+          if (!stepper) return;
+          changeQty(cartKey(stepper.dataset.id, stepper.dataset.size), act === 'inc' ? 1 : -1);
+        }
+      });
+
+      // Category tab click -> smooth scroll + sliding pill
+      catTrack.addEventListener('click', e => {
+        const tab = e.target.closest('.cat-tab');
+        if (!tab) return;
+        const id = tab.dataset.cat;
+        if (!document.getElementById(id)) {
+          resetFilters();
+        }
+        const sec = document.getElementById(id);
+        if (sec) {
+          positionCatSlider(id, true);
+          sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+
+      // Scroll Spy + Glass Navbar elevation
+      let ticking = false;
+      window.addEventListener('scroll', () => {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          glassNav.classList.toggle('scrolled', window.scrollY > 18);
+          const threshold = (glassNavWrap.offsetHeight || 76) + (catStickyWrap.offsetHeight || 60) + 34;
+          const secs = menuSections.querySelectorAll('.menu-section');
+          let current = secs[0]?.id || MENU_CATEGORIES[0].id;
+          for (const sec of secs) {
+            if (sec.getBoundingClientRect().top <= threshold) current = sec.id;
+            else break;
+          }
+          if (current !== activeCatId) positionCatSlider(current, true);
+          ticking = false;
+        });
+      }, { passive: true });
+
+      // Search & ⌘K shortcut
+      searchInput.addEventListener('input', e => {
+        searchTerm = e.target.value;
+        searchShell.classList.toggle('has-value', searchTerm.length > 0);
+        renderMenu();
+      });
+
+      searchClearBtn.addEventListener('click', () => {
+        searchTerm = '';
+        searchInput.value = '';
+        searchShell.classList.remove('has-value');
+        renderMenu();
+        searchInput.focus();
+      });
+
+      function resetFilters() {
+        searchTerm = '';
+        searchInput.value = '';
+        searchShell.classList.remove('has-value');
+        renderMenu();
+      }
+
+      filterResetBtn.addEventListener('click', resetFilters);
+      emptyResetBtn.addEventListener('click', resetFilters);
+
+      // Drawer interactions
+      openCheckoutBtn.addEventListener('click', openDrawer);
+      closeDrawerBtn.addEventListener('click', closeDrawer);
+      drawerScrim.addEventListener('click', closeDrawer);
+      clearCartBtn.addEventListener('click', clearAllCart);
+
+      drawerItems.addEventListener('click', e => {
+        const btn = e.target.closest('button[data-key]');
+        if (!btn) return;
+        changeQty(btn.dataset.key, Number(btn.dataset.delta));
+      });
+
+      orderModeSeg.addEventListener('click', e => {
+        const btn = e.target.closest('.order-mode-btn');
+        if (!btn) return;
+        setMode(btn.dataset.mode);
+      });
+
+      waSubmitBtn.addEventListener('click', submitWhatsAppOrder);
+      confirmBackBtn.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape') {
+          if (checkoutDrawer.classList.contains('open')) closeDrawer();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        syncStickyOffsets();
+        positionCatSlider(activeCatId, false);
+        positionAllSizeThumbs();
+      });
+
+      /* =======================================================
+         10. INITIAL BOOT
+         ======================================================= */
+      const savedProfile = loadStorage(PROFILE_KEY, null);
+      if (savedProfile && typeof savedProfile === 'object') {
+        if (savedProfile.name) custName.value = savedProfile.name;
+        if (savedProfile.mode && ['Dine-In', 'Home Delivery'].includes(savedProfile.mode)) {
+          setMode(savedProfile.mode);
+        }
+      }
+
+      buildCategoryTabs();
+      renderMenu();
+      syncCartUI(false);
+      syncStickyOffsets();
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+      window.addEventListener('load', () => {
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+        positionCatSlider(activeCatId, false);
+        positionAllSizeThumbs();
+      });
+    })();
+  </script>
+</body>
+</html>
